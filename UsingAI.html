@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola Nexus: The Future of Flavor & Connection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --coke-red: #e10e2c;
+            --coke-dark: #1a1a1a;
+            --coke-light: #f5f5f5;
+            --accent-blue: #00a2ff;
+            --accent-purple: #8a2be2;
+            --accent-green: #00cc66;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--coke-dark);
+            color: var(--coke-light);
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: rgba(26, 26, 26, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--coke-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--coke-red);
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-purple));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 14, 44, 0.4);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a1a1a 0%, #2d0a1d 100%);
+            z-index: -2;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 8s infinite;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+        
+        .flavor-display {
+            width: 300px;
+            height: 300px;
+            margin: 2rem auto;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--current-color-1, #e10e2c), var(--current-color-2, #8a2be2));
+            box-shadow: 0 0 50px rgba(225, 14, 44, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            transition: all 1s ease;
+            animation: pulse 4s infinite;
+        }
+        
+        /* Flavor Creator Section */
+        .flavor-creator {
+            padding: 6rem 5%;
+            background-color: rgba(20, 20, 20, 0.95);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: white;
+        }
+        
+        .creator-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .options-panel {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(40, 40, 40, 0.8);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .option-group {
+            margin-bottom: 2rem;
+        }
+        
+        .option-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--coke-red);
+        }
+        
+        .vibe-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .vibe-option {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .vibe-option:hover, .vibe-option.active {
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-purple));
+            transform: translateY(-3px);
+        }
+        
+        .slider-container {
+            margin: 1rem 0;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--coke-red);
+            cursor: pointer;
+        }
+        
+        .visualization-panel {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bottle-visual {
+            width: 150px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--current-color-1, #e10e2c), var(--current-color-2, #8a2be2));
+            border-radius: 30px 30px 10px 10px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(225, 14, 44, 0.5);
+        }
+        
+        .bottle-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .bottle-visual::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 10%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .flavor-specs {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .flavor-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .flavor-desc {
+            color: #ccc;
+            max-width: 300px;
+        }
+        
+        /* Impact Tracker */
+        .impact-tracker {
+            padding: 6rem 5%;
+            background: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .metric-card {
+            background: rgba(40, 40, 40, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            color: var(--accent-green);
+        }
+        
+        .metric-label {
+            color: #ccc;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            background-color: #0a0a0a;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--coke-red), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            color: #ccc;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--coke-red);
+        }
+        
+        /* Animations */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(225, 14, 44, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 50px rgba(225, 14, 44, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(225, 14, 44, 0.5); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .flavor-display {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-cube" style="color: var(--coke-red); font-size: 1.8rem;"></i>
+            <span class="logo-text">COCA-COLA NEXUS</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Create Yours</a>
+            <a href="#">The Nexus</a>
+            <a href="#">Impact Tracker</a>
+            <a href="#">Stories</a>
+        </div>
+        <button class="cta-button">Sign Up</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">WHERE TRADITION MEETS TOMORROW'S TASTE</h1>
+            <p class="hero-subtitle">Experience the future of flavor with our AI-powered customization platform</p>
+            <div class="flavor-display" id="flavorDisplay">
+                Cyberpunk Fizz
+            </div>
+            <button class="cta-button">CREATE YOUR FLAVOR</button>
+        </div>
+    </section>
+
+    <!-- Flavor Creator Section -->
+    <section class="flavor-creator">
+        <h2 class="section-title">FLAVOR CREATOR LAB</h2>
+        <div class="creator-container">
+            <div class="options-panel">
+                <div class="option-group">
+                    <h3 class="option-title">CHOOSE YOUR VIBE</h3>
+                    <div class="vibe-options">
+                        <div class="vibe-option active" data-vibe="cyberpunk">Cyberpunk</div>
+                        <div class="vibe-option" data-vibe="tropical">Tropical</div>
+                        <div class="vibe-option" data-vibe="mystic">Mystic</div>
+                        <div class="vibe-option" data-vibe="retro">Retro</div>
+                    </div>
+                </div>
+                
+                <div class="option-group">
+                    <h3 class="option-title">ADJUST YOUR FLAVOR PROFILE</h3>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Sweetness</span>
+                            <span id="sweetnessValue">5</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" id="sweetnessSlider">
+                    </div>
+                    
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Fizz Intensity</span>
+                            <span id="fizzValue">7</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="7" id="fizzSlider">
+                    </div>
+                    
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Flavor Boost</span>
+                            <span id="boostValue">3</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="3" id="boostSlider">
+                    </div>
+                </div>
+                
+                <div class="option-group">
+                    <h3 class="option-title">ADD FUNCTIONAL BOOST</h3>
+                    <div class="vibe-options">
+                        <div class="vibe-option">Energy</div>
+                        <div class="vibe-option">Focus</div>
+                        <div class="vibe-option">Relax</div>
+                        <div class="vibe-option">Immunity</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visualization-panel">
+                <div class="bottle-visual" id="bottleVisual"></div>
+                <div class="flavor-specs">
+                    <h3 class="flavor-name" id="flavorName">Cyberpunk Fizz</h3>
+                    <p class="flavor-desc" id="flavorDesc">A bold electric blend with hints of blue raspberry and acai, delivering a crisp futuristic experience.</p>
+                </div>
+                <button class="cta-button" style="margin-top: 2rem;">BREW THIS LIMITED BATCH</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Tracker Section -->
+    <section class="impact-tracker">
+        <h2 class="section-title">REAL-TIME IMPACT TRACKER</h2>
+        <div class="dashboard">
+            <div class="metric-card">
+                <i class="fas fa-recycle" style="font-size: 2.5rem; color: var(--accent-green);"></i>
+                <div class="metric-value" id="bottlesRecycled">12,458,329</div>
+                <p class="metric-label">Bottles Recycled Globally</p>
+            </div>
+            
+            <div class="metric-card">
+                <i class="fas fa-tint" style="font-size: 2.5rem; color: var(--accent-blue);"></i>
+                <div class="metric-value" id="waterSaved">8,327,184</div>
+                <p class="metric-label">Liters of Water Replenished</p>
+            </div>
+            
+            <div class="metric-card">
+                <i class="fas fa-leaf" style="font-size: 2.5rem; color: var(--accent-green);"></i>
+                <div class="metric-value" id="carbonReduced">245,732</div>
+                <p class="metric-label">Tons of Carbon Reduction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">COCA-COLA NEXUS</div>
+        <p>The Future of Flavor & Connection</p>
+        
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+        </div>
+        
+        <p>© 2023 Coca-Cola Nexus. Where Tradition Meets Tomorrow's Taste.</p>
+    </footer>
+
+    <script>
+        // Dynamic flavor display
+        const flavorDisplay = document.getElementById('flavorDisplay');
+        const bottleVisual = document.getElementById('bottleVisual');
+        const flavorName = document.getElementById('flavorName');
+        const flavorDesc = document.getElementById('flavorDesc');
+        
+        // Vibe options
+        const vibeOptions = document.querySelectorAll('.vibe-option');
+        
+        // Sliders
+        const sweetnessSlider = document.getElementById('sweetnessSlider');
+        const fizzSlider = document.getElementById('fizzSlider');
+        const boostSlider = document.getElementById('boostSlider');
+        
+        const sweetnessValue = document.getElementById('sweetnessValue');
+        const fizzValue = document.getElementById('fizzValue');
+        const boostValue = document.getElementById('boostValue');
+        
+        // Impact metrics
+        const bottlesRecycled = document.getElementById('bottlesRecycled');
+        const waterSaved = document.getElementById('waterSaved');
+        const carbonReduced = document.getElementById('carbonReduced');
+        
+        // Vibe data
+        const vibes = {
+            cyberpunk: {
+                name: "Cyberpunk Fizz",
+                desc: "A bold electric blend with hints of blue raspberry and acai, delivering a crisp futuristic experience.",
+                colors: ["#e10e2c", "#00a2ff"]
+            },
+            tropical: {
+                name: "Tropical Spark",
+                desc: "An exotic fusion of mango, passionfruit, and guava with a refreshing fizzy finish.",
+                colors: ["#ff9900", "#00cc66"]
+            },
+            mystic: {
+                name: "Mystic Berry",
+                desc: "A mysterious blend of dark berries and lavender with an enchanting aroma.",
+                colors: ["#8a2be2", "#ff00ff"]
+            },
+            retro: {
+                name: "Retro Cola",
+                desc: "A nostalgic twist on the classic with hints of vanilla and cinnamon.",
+                colors: ["#e10e2c", "#ff9900"]
+            }
+        };
+        
+        // Set initial vibe
+        let currentVibe = 'cyberpunk';
+        updateVibeDisplay();
+        
+        // Add event listeners to vibe options
+        vibeOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                vibeOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                currentVibe = this.getAttribute('data-vibe');
+                updateVibeDisplay();
+            });
+        });
+        
+        // Update sliders
+        sweetnessSlider.addEventListener('input', function() {
+            sweetnessValue.textContent = this.value;
+            updateFlavorBasedOnSliders();
+        });
+        
+        fizzSlider.addEventListener('input', function() {
+            fizzValue.textContent = this.value;
+            updateFlavorBasedOnSliders();
+        });
+        
+        boostSlider.addEventListener('input', function() {
+            boostValue.textContent = this.value;
+            updateFlavorBasedOnSliders();
+        });
+        
+        // Update vibe display
+        function updateVibeDisplay() {
+            const vibe = vibes[currentVibe];
+            flavorDisplay.textContent = vibe.name;
+            flavorDisplay.style.background = `linear-gradient(45deg, ${vibe.colors[0]}, ${vibe.colors[1]})`;
+            
+            bottleVisual.style.background = `linear-gradient(45deg, ${vibe.colors[0]}, ${vibe.colors[1]})`;
+            flavorName.textContent = vibe.name;
+            flavorDesc.textContent = vibe.desc;
+            
+            document.documentElement.style.setProperty('--current-color-1', vibe.colors[0]);
+            document.documentElement.style.setProperty('--current-color-2', vibe.colors[1]);
+        }
+        
+        // Update flavor based on slider values
+        function updateFlavorBasedOnSliders() {
+            // This is where we would implement more complex logic
+            // to modify the flavor based on slider combinations
+        }
+        
+        // Animate impact metrics
+        function animateMetrics() {
+            animateValue(bottlesRecycled, 0, 12458329, 3000);
+            animateValue(waterSaved, 0, 8327184, 3000);
+            animateValue(carbonReduced, 0, 245732, 3000);
+        }
+        
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Initialize metrics animation when the impact section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateMetrics();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.impact-tracker'));
+        
+        // Change hero flavor display periodically
+        setInterval(() => {
+            const vibeKeys = Object.keys(vibes);
+            const randomVibe = vibeKeys[Math.floor(Math.random() * vibeKeys.length)];
+            currentVibe = randomVibe;
+            updateVibeDisplay();
+        }, 5000);
+    </script>
+</body>
+</html>
